@@ -8,9 +8,19 @@
       <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
       Nome do Pet
     </label>
-    <input type="text" name="petName" class="form-input" placeholder="Como ele se chama?" />
-    @if(true) {
-    <p class="text-terracotta text-xs font-medium ml-1">🐾 O nome é obrigatório (mín. 3 letras).</p>
+    <input
+      type="text"
+      name="petName"
+      class="form-input"
+      placeholder="Como ele se chama?"
+      ngModel
+      #petName="ngModel"
+      required
+    />
+    @if (petName.touched && petName.invalid) {
+      <p class="text-terracotta text-xs font-medium ml-1">
+        🐾 O nome é obrigatório (mín. 3 letras).
+      </p>
     }
   </div>
 
